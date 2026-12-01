@@ -638,6 +638,23 @@ const LIVE_PROJECTS: Project[] = [
     technologies: [],
     features_ar: ['طلب أسطوانات الغاز', 'تحديد الكمية', 'اختيار موقع التوصيل'],
     features_en: ['Gas cylinder ordering', 'Quantity selection', 'Delivery location selection']
+  },
+  {
+    id: 12,
+    title_ar: 'سينار — لوحة التحكم',
+    title_en: 'Senar Dashboard',
+    category_ar: 'تطبيقات مؤسسية',
+    category_en: 'Enterprise Applications',
+    imageUrls: [`${import.meta.env.BASE_URL}projects/senar-dashboard/cover.webp`],
+    videoUrl: `${import.meta.env.BASE_URL}projects/senar-dashboard/demo.mp4`,
+    demoRequest: true,
+    description_ar: 'لوحة تحكم لإدارة بيع أسطوانات الغاز المنزلي وتوصيلها.',
+    description_en: 'A dashboard for managing household gas cylinder sales and deliveries.',
+    details_ar: 'تجمع لوحة سينار طلبات الغاز المنزلي في مكان واحد، وتساعد فريق التشغيل على متابعة الطلبات من تسجيل البيع إلى توصيل الأسطوانات.',
+    details_en: 'The Senar dashboard brings household gas orders into one place so the operations team can follow each order from sale to delivery.',
+    technologies: [],
+    features_ar: ['إدارة طلبات الغاز والمبيعات', 'تتبّع مندوبي التوصيل على الخريطة', 'إدارة العملاء والمندوبين', 'تقارير وكشوفات مالية'],
+    features_en: ['Gas orders and sales', 'Delivery driver tracking on a map', 'Customer and driver management', 'Financial reports and statements']
   }
 ];
 
