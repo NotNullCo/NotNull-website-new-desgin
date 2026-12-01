@@ -15,15 +15,17 @@ const LoadingScreen: React.FC = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setTextIndex((prev) => (prev + 1) % LOADING_TEXTS.length);
-    }, 800);
+    }, 500);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <motion.div 
+    <motion.div
+      aria-hidden="true"
+      data-site-intro
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 1, ease: "easeInOut" } }}
-      className="fixed inset-0 z-[100] bg-[#050505] flex flex-col items-center justify-center overflow-hidden"
+      exit={{ opacity: 0, transition: { duration: 0.35, ease: "easeInOut" } }}
+      className="pointer-events-none fixed inset-0 z-[120] bg-[#050505] flex flex-col items-center justify-center overflow-hidden"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)]"></div>
       

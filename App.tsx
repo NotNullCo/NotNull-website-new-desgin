@@ -9,6 +9,7 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import MusnadBackground from './components/MusnadBackground';
+import LoadingScreen from './components/LoadingScreen';
 import ProjectCardSlideshow from './components/ProjectCardSlideshow';
 import ProjectCardVideo from './components/ProjectCardVideo';
 import Clients from './components/Clients';
@@ -16,7 +17,7 @@ import Team from './components/Team';
 import Testimonials from './components/Testimonials';
 import { PROJECTS, TRANSLATIONS, FILTER_ICONS } from './constants';
 import { Project, Service } from './types';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown2 as ChevronDown, Grid9 as LayoutGrid, MessageText as MessageCircle } from 'iconsax-reactjs';
 
 const INITIAL_PROJECTS_COUNT = 6;
@@ -25,6 +26,8 @@ const ProjectDetails = lazy(() => import('./components/ProjectDetails'));
 const ServiceDetails = lazy(() => import('./components/ServiceDetails'));
 
 const App: React.FC = () => {
+  const reduceMotion = useReducedMotion();
+  const [showIntro, setShowIntro] = useState(true);
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
@@ -33,6 +36,12 @@ const App: React.FC = () => {
 
   const t = TRANSLATIONS[lang];
   const isRtl = lang === 'ar';
+
+  useEffect(() => {
+    if (reduceMotion || !showIntro) return;
+    const timer = window.setTimeout(() => setShowIntro(false), 1700);
+    return () => window.clearTimeout(timer);
+  }, [reduceMotion, showIntro]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -73,7 +82,14 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className={`min-h-screen relative bg-[#050505] ${isRtl ? 'font-arabic' : 'font-english'}`}>
+    <div
+      className={`min-h-screen relative bg-[#050505] ${isRtl ? 'font-arabic' : 'font-english'}`}
+      onPointerDownCapture={() => setShowIntro(false)}
+      onFocusCapture={() => setShowIntro(false)}
+    >
+      <AnimatePresence>
+        {showIntro && !reduceMotion && <LoadingScreen />}
+      </AnimatePresence>
       <MusnadBackground />
 
       <Suspense fallback={null}>
