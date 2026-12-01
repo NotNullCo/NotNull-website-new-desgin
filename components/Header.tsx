@@ -8,9 +8,10 @@ import { TRANSLATIONS } from '../constants';
 interface HeaderProps {
   lang: 'ar' | 'en';
   toggleLanguage: () => void;
+  showTeamSection: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ lang, toggleLanguage }) => {
+const Header: React.FC<HeaderProps> = ({ lang, toggleLanguage, showTeamSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -30,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({ lang, toggleLanguage }) => {
     { name: t.nav.about, href: '#about-us' },
     { name: t.nav.services, href: '#services' },
     { name: t.nav.projects, href: '#projects' },
-    { name: t.nav.team, href: '#team' },
+    ...(showTeamSection ? [{ name: t.nav.team, href: '#team' }] : []),
     { name: t.nav.contact, href: '#contact' },
   ];
 

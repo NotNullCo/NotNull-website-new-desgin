@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { lazy, Suspense, useState, useEffect, useMemo } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import AboutUs from './components/AboutUs';
@@ -9,9 +9,8 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import MusnadBackground from './components/MusnadBackground';
-import ProjectDetails from './components/ProjectDetails';
-import ServiceDetails from './components/ServiceDetails';
-import LoadingScreen from './components/LoadingScreen';
+import ProjectCardSlideshow from './components/ProjectCardSlideshow';
+import ProjectCardVideo from './components/ProjectCardVideo';
 import Clients from './components/Clients';
 import Team from './components/Team';
 import Testimonials from './components/Testimonials';
@@ -21,12 +20,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown2 as ChevronDown, Grid9 as LayoutGrid, MessageText as MessageCircle } from 'iconsax-reactjs';
 
 const INITIAL_PROJECTS_COUNT = 6;
+const SHOW_TEAM_SECTION = false;
+const ProjectDetails = lazy(() => import('./components/ProjectDetails'));
+const ServiceDetails = lazy(() => import('./components/ServiceDetails'));
 
 const App: React.FC = () => {
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState('الكل');
   const [visibleCount, setVisibleCount] = useState(INITIAL_PROJECTS_COUNT);
 
@@ -60,13 +61,6 @@ const App: React.FC = () => {
     setVisibleCount(prev => prev + 6);
   };
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2500);
-    return () => clearTimeout(timer);
-  }, []);
-
   const toggleLanguage = () => {
     setLang(prev => prev === 'ar' ? 'en' : 'ar');
     setActiveFilter(isRtl ? 'All' : 'الكل');
@@ -80,31 +74,29 @@ const App: React.FC = () => {
 
   return (
     <div className={`min-h-screen relative bg-[#050505] ${isRtl ? 'font-arabic' : 'font-english'}`}>
-      <AnimatePresence mode="wait">
-        {isLoading && <LoadingScreen key="loader" />}
-      </AnimatePresence>
-
       <MusnadBackground />
 
-      <AnimatePresence>
-        {selectedProject && (
-          <ProjectDetails
-            project={selectedProject}
-            onBack={() => setSelectedProject(null)}
-            lang={lang}
-          />
-        )}
-      </AnimatePresence>
+      <Suspense fallback={null}>
+        <AnimatePresence>
+          {selectedProject && (
+            <ProjectDetails
+              project={selectedProject}
+              onBack={() => setSelectedProject(null)}
+              lang={lang}
+            />
+          )}
+        </AnimatePresence>
 
-      <AnimatePresence>
-        {selectedService && (
-          <ServiceDetails
-            service={selectedService}
-            onBack={() => setSelectedService(null)}
-            lang={lang}
-          />
-        )}
-      </AnimatePresence>
+        <AnimatePresence>
+          {selectedService && (
+            <ServiceDetails
+              service={selectedService}
+              onBack={() => setSelectedService(null)}
+              lang={lang}
+            />
+          )}
+        </AnimatePresence>
+      </Suspense>
 
       {/* Floating Contact Button */}
       <a
@@ -119,13 +111,8 @@ const App: React.FC = () => {
         <MessageCircle size={28} />
       </a>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isLoading ? 0 : 1 }}
-        transition={{ duration: 1 }}
-        className="relative z-10"
-      >
-        <Header lang={lang} toggleLanguage={toggleLanguage} />
+      <div className="relative z-10">
+        <Header lang={lang} toggleLanguage={toggleLanguage} showTeamSection={SHOW_TEAM_SECTION} />
         <main>
           <Hero lang={lang} />
           <AboutUs lang={lang} />
@@ -175,8 +162,23 @@ const App: React.FC = () => {
                       onClick={() => setSelectedProject(project)}
                       className="group relative overflow-hidden rounded-2xl aspect-[16/10] cursor-pointer border border-[#d4af37]/10 bg-black/40 hover:border-[#d4af37]/60 transition-all duration-500 hover:shadow-[0_0_40px_rgba(212,175,55,0.1)]"
                     >
-                      <img src={project.imageUrls[0]} alt={isRtl ? project.title_ar : project.title_en} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 opacity-60 group-hover:opacity-100" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90"></div>
+                      {project.videoUrl ? (
+                        <ProjectCardVideo
+                          src={project.videoUrl}
+                          poster={project.imageUrls[0]}
+                          active={!selectedProject}
+                        />
+                      ) : project.imageUrls.length > 1 ? (
+                        <ProjectCardSlideshow
+                          images={project.imageUrls}
+                          title={isRtl ? project.title_ar : project.title_en}
+                          isRtl={isRtl}
+                          active={!selectedProject}
+                        />
+                      ) : (
+                        <img src={project.imageUrls[0]} alt={isRtl ? project.title_ar : project.title_en} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 opacity-60 group-hover:opacity-100" />
+                      )}
+                      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-90 ${project.videoUrl || project.imageUrls.length > 1 ? 'via-transparent' : 'via-black/40'}`}></div>
                       <div className={`absolute bottom-6 ${isRtl ? 'right-6 left-6' : 'left-6 right-6'} translate-y-2 group-hover:translate-y-0 transition-transform`}>
                         <div className="flex items-center gap-2 mb-2">
                           <span className="w-4 h-[1px] bg-[#d4af37]"></span>
@@ -211,14 +213,14 @@ const App: React.FC = () => {
             </div>
           </section>
 
-          <Team lang={lang} />
+          {SHOW_TEAM_SECTION && <Team lang={lang} />}
           <Clients lang={lang} />
           <Testimonials lang={lang} />
           <FAQ lang={lang} />
           <Contact lang={lang} />
         </main>
         <Footer lang={lang} />
-      </motion.div>
+      </div>
     </div>
   );
 };

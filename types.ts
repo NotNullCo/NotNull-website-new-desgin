@@ -23,6 +23,9 @@ export interface Project {
   category_ar: string;
   category_en: string;
   imageUrls: string[];
+  videoUrl?: string;
+  storeLinks?: { appStore?: string; googlePlay: string };
+  demoRequest?: boolean;
   description_ar: string;
   description_en: string;
   details_ar: string;

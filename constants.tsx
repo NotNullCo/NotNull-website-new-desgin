@@ -428,14 +428,15 @@ export const TEAM_MEMBERS = [
 ];
 
 export const CLIENTS = [
-  { id: 1, name: 'Next.js', logo: 'https://cdn.worldvectorlogo.com/logos/next-js.svg' },
-  { id: 2, name: 'Framer', logo: 'https://cdn.worldvectorlogo.com/logos/framer-motion.svg' },
-  { id: 3, name: 'Tailwind', logo: 'https://cdn.worldvectorlogo.com/logos/tailwind-css-2.svg' },
-  { id: 4, name: 'Shopify', logo: 'https://cdn.worldvectorlogo.com/logos/shopify.svg' },
-  { id: 5, name: 'Stripe', logo: 'https://cdn.worldvectorlogo.com/logos/stripe-4.svg' },
-  { id: 6, name: 'Postgres', logo: 'https://cdn.worldvectorlogo.com/logos/postgresql.svg' },
-  { id: 7, name: 'Docker', logo: 'https://cdn.worldvectorlogo.com/logos/docker.svg' },
-  { id: 8, name: 'AWS', logo: 'https://cdn.worldvectorlogo.com/logos/aws-2.svg' },
+  { logo: 'r-mark.webp', ar: 'ارخص', en: 'Arkhas' },
+  { logo: 'senar.webp', ar: 'سينار', en: 'Senar' },
+  { logo: 'al-tawfeer-hyper.webp', ar: 'التوفير هايبر', en: 'Al Tawfeer Hyper' },
+  { logo: 'cup-coffee.webp', ar: 'كوب كوفي', en: 'Cup Coffee', lightOutline: true },
+  { logo: 'v-mark.webp', ar: 'في بيك', en: 'V Peak', lightOutline: true },
+  { logo: 'aosan.webp', ar: 'اوسان', en: 'Aosan', lightOutline: true },
+  { logo: 'rillo.webp', ar: 'ريلو', en: 'Rillo' },
+  { logo: 'kenan.webp', ar: 'كنان', en: 'Kenan', lightOutline: true },
+  { logo: 'fine.webp', ar: 'فاين', en: 'Fine' },
 ];
 
 export const SERVICES: Service[] = [
@@ -581,7 +582,66 @@ export const SERVICES: Service[] = [
   }
 ];
 
-export const PROJECTS: Project[] = [
+const SHOW_DEMO_PROJECTS = false;
+
+const LIVE_PROJECTS: Project[] = [
+  {
+    id: 9,
+    title_ar: 'Quick Flow',
+    title_en: 'Quick Flow',
+    category_ar: 'تطبيقات مؤسسية',
+    category_en: 'Enterprise Applications',
+    imageUrls: [`${import.meta.env.BASE_URL}projects/quick-flow/cover.jpg`],
+    videoUrl: `${import.meta.env.BASE_URL}projects/quick-flow/demo.mp4`,
+    demoRequest: true,
+    description_ar: 'منصة لأتمتة الإجراءات المؤسسية، من إنشاء النماذج وتعيين المعتمِدين إلى تتبّع الطلبات وإدارتها ومراجعة التقارير.',
+    description_en: 'A platform for automating enterprise procedures, from building forms and assigning approvers to tracking and managing requests and reviewing reports.',
+    details_ar: 'يحدّد الفريق مراحل الإجراء والمعتمِد المسؤول عن كل مرحلة. ينتقل الطلب تلقائيًا بين المراحل، ويمكن متابعة حالته والاعتمادات المعلّقة ومراجعة التقارير من مكان واحد.',
+    details_en: 'Teams define the steps and assign an approver to each one. Requests move automatically between steps, with status updates, pending approvals, and reports available in one place.',
+    technologies: [],
+    features_ar: ['تصميم النماذج بالذكاء الاصطناعي', 'مسارات اعتماد آلية', 'تتبّع الطلبات وإدارتها', 'تقارير الإجراءات'],
+    features_en: ['AI-assisted form design', 'Automated approval workflows', 'Request tracking and management', 'Procedure reporting']
+  },
+  {
+    id: 10,
+    title_ar: 'متجر التوفير هايبر',
+    title_en: 'Al Tawfeer Hyper Store',
+    category_ar: 'تجارة إلكترونية',
+    category_en: 'E-Commerce',
+    imageUrls: ['latest-storefront', 'latest-search-and-product', 'latest-cart-and-account', 'latest-shopping-and-delivery']
+      .map(name => `${import.meta.env.BASE_URL}projects/al-tawfeer-hyper/${name}.webp`),
+    storeLinks: {
+      appStore: 'https://apps.apple.com/us/app/%D9%85%D8%AA%D8%AC%D8%B1-%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D8%B1-%D9%87%D8%A7%D9%8A%D8%A8%D8%B1/id6786715680',
+      googlePlay: 'https://play.google.com/store/apps/details?id=com.tawfeerhypertech.tawfeerhyper&hl=ar',
+    },
+    description_ar: 'تطبيق للتسوّق من التوفير هايبر، يتيح تصفّح المنتجات والبحث عنها وتحديد موعد التوصيل.',
+    description_en: 'A grocery shopping app for Al Tawfeer Hyper, with product browsing, search, and delivery scheduling.',
+    details_ar: 'يستعرض التطبيق تفاصيل المنتجات والأسعار، ويتيح للعميل مراجعة سلّته وإتمام الطلب واختيار موعد التوصيل ومتابعة طلباته من حسابه.',
+    details_en: 'Customers can view product details and prices, review their cart, check out, choose a delivery slot, and track orders from their account.',
+    technologies: [],
+    features_ar: ['البحث وتصفّح المنتجات', 'سلّة التسوّق وإتمام الطلب', 'جدولة التوصيل', 'إدارة الحساب ومتابعة الطلبات'],
+    features_en: ['Product search and browsing', 'Cart and checkout', 'Delivery scheduling', 'Account and order tracking']
+  },
+  {
+    id: 11,
+    title_ar: 'سينار',
+    title_en: 'Senar',
+    category_ar: 'خدمات عامة',
+    category_en: 'Public Services',
+    imageUrls: ['home-and-order', 'orders-and-account', 'notifications-and-refill', 'brand-screens']
+      .map(name => `${import.meta.env.BASE_URL}projects/senar/${name}.webp`),
+    storeLinks: { googlePlay: 'https://play.google.com/store/apps/details?id=com.vcorp.senar' },
+    description_ar: 'تطبيق لطلب أسطوانات الغاز وتوصيلها إلى باب المنزل.',
+    description_en: 'An app for ordering gas cylinders for home delivery.',
+    details_ar: 'يحدّد المستخدم موقع التوصيل وعدد الأسطوانات التي يحتاجها، ثم يرسل الطلب من التطبيق.',
+    details_en: 'Customers choose a delivery location and the number of cylinders they need, then place the order in the app.',
+    technologies: [],
+    features_ar: ['طلب أسطوانات الغاز', 'تحديد الكمية', 'اختيار موقع التوصيل'],
+    features_en: ['Gas cylinder ordering', 'Quantity selection', 'Delivery location selection']
+  }
+];
+
+const DEMO_PROJECTS: Project[] = [
   {
     id: 1,
     title_ar: 'منصة نول المالية',
@@ -702,6 +762,11 @@ export const PROJECTS: Project[] = [
     features_ar: ['محرر ذكي', 'مفسر لغة مخصص', 'دعم الخط المسند'],
     features_en: ['Smart Editor', 'Custom Interpreter', 'Musnad Script Support']
   }
+];
+
+export const PROJECTS = [
+  ...LIVE_PROJECTS,
+  ...(SHOW_DEMO_PROJECTS ? DEMO_PROJECTS : []),
 ];
 
 export const FILTER_ICONS: Record<string, React.ReactNode> = {

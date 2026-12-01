@@ -41,6 +41,8 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, isRtl })
           <img 
             src={testimonial.avatar} 
             alt={isRtl ? testimonial.name_ar : testimonial.name_en} 
+            loading="lazy"
+            decoding="async"
             className="w-12 h-12 rounded-full object-cover border border-[#d4af37]/30 relative z-10"
           />
         </div>

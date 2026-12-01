@@ -1,7 +1,8 @@
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, TickCircle as CheckCircle2, Global as Globe, SecuritySafe as Shield, ArrowLeft2 as ChevronLeft, ArrowRight2 as ChevronRight } from 'iconsax-reactjs';
+import { motion } from 'framer-motion';
+import { ProjectSlideImage } from './ProjectCardSlideshow';
+import { Apple, GooglePlay, MessageText, ArrowRight, ArrowLeft, TickCircle as CheckCircle2, Global as Globe, SecuritySafe as Shield, ArrowLeft2 as ChevronLeft, ArrowRight2 as ChevronRight } from 'iconsax-reactjs';
 import { Project } from '../types';
 
 interface ProjectDetailsProps {
@@ -11,16 +12,19 @@ interface ProjectDetailsProps {
 }
 
 const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onBack, lang }) => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [{ index: currentImageIndex, step }, setSlide] = useState({ index: 0, step: 1 });
   const isRtl = lang === 'ar';
   const BackIcon = isRtl ? ArrowRight : ArrowLeft;
 
   const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % project.imageUrls.length);
+    setSlide(({ index }) => ({ index: (index + 1) % project.imageUrls.length, step: 1 }));
   };
 
   const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + project.imageUrls.length) % project.imageUrls.length);
+    setSlide(({ index }) => ({
+      index: (index - 1 + project.imageUrls.length) % project.imageUrls.length,
+      step: -1,
+    }));
   };
 
   return (
@@ -47,19 +51,49 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onBack, lang }
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div className="space-y-8">
             <div className="relative group rounded-2xl overflow-hidden border border-[#d4af37]/30 shadow-[0_0_50px_rgba(212,175,55,0.1)] aspect-video bg-black/40">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={currentImageIndex}
-                  src={project.imageUrls[currentImageIndex]}
-                  alt={`${project.title_ar} - ${currentImageIndex + 1}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="w-full h-full object-cover"
+              {project.videoUrl ? (
+                <video
+                  src={project.videoUrl}
+                  poster={project.imageUrls[0]}
+                  aria-label={isRtl ? `فيديو عرض ${project.title_ar}` : `${project.title_en} demo video`}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="h-full w-full object-contain"
                 />
-              </AnimatePresence>
+              ) : (
+                <ProjectSlideImage
+                  src={project.imageUrls[currentImageIndex]}
+                  alt={`${isRtl ? project.title_ar : project.title_en} - ${currentImageIndex + 1}`}
+                  direction={isRtl ? -step : step}
+                  fit="object-contain"
+                />
+              )}
             </div>
+
+            {!project.videoUrl && project.imageUrls.length > 1 && (
+              <div className="flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={prevImage}
+                  aria-label={isRtl ? 'الصورة السابقة' : 'Previous image'}
+                  className="rounded-full border border-[#d4af37]/30 p-2 text-[#d4af37] hover:border-[#d4af37] focus-visible:outline focus-visible:outline-[#d4af37]"
+                >
+                  {isRtl ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+                </button>
+                <span aria-live="polite" dir="ltr" className="text-sm text-gray-300">
+                  {currentImageIndex + 1} / {project.imageUrls.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={nextImage}
+                  aria-label={isRtl ? 'الصورة التالية' : 'Next image'}
+                  className="rounded-full border border-[#d4af37]/30 p-2 text-[#d4af37] hover:border-[#d4af37] focus-visible:outline focus-visible:outline-[#d4af37]"
+                >
+                  {isRtl ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
+                </button>
+              </div>
+            )}
 
             <div className="grid grid-cols-2 gap-4">
               <div className="p-6 bg-black/40 border border-[#d4af37]/10 rounded-xl">
@@ -83,6 +117,39 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onBack, lang }
               <p className="text-xl text-gray-300 leading-relaxed font-light">
                 {isRtl ? project.description_ar : project.description_en}
               </p>
+              {project.storeLinks && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {[
+                    ...(project.storeLinks.appStore
+                      ? [{ url: project.storeLinks.appStore, label: 'App Store', Icon: Apple }]
+                      : []),
+                    { url: project.storeLinks.googlePlay, label: 'Google Play', Icon: GooglePlay },
+                  ].map(({ url, label, Icon }) => (
+                    <a
+                      key={label}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      dir="ltr"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#d4af37]/30 px-4 py-3 text-sm text-gray-100 hover:border-[#d4af37] hover:text-[#d4af37] focus-visible:outline focus-visible:outline-[#d4af37]"
+                    >
+                      <Icon size={21} aria-hidden="true" />
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              )}
+              {project.demoRequest && (
+                <a
+                  href={`https://wa.me/967776661971?text=${encodeURIComponent(isRtl ? `مرحبًا، أود طلب ديمو لـ ${project.title_ar}.` : `Hi, I'd like to request a demo of ${project.title_en}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-md text-sm text-[#d4af37] hover:underline focus-visible:outline focus-visible:outline-[#d4af37]"
+                >
+                  <MessageText size={18} aria-hidden="true" />
+                  {isRtl ? 'طلب ديمو' : 'Request a demo'}
+                </a>
+              )}
             </div>
 
             <div className="space-y-6">

@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CLIENTS, TRANSLATIONS } from '../constants';
 
@@ -8,6 +8,7 @@ interface ClientsProps {
 }
 
 const Clients: React.FC<ClientsProps> = ({ lang }) => {
+  const [selectedLogo, setSelectedLogo] = useState<string | null>(null);
   const isRtl = lang === 'ar';
   const t = TRANSLATIONS[lang];
   
@@ -48,21 +49,28 @@ const Clients: React.FC<ClientsProps> = ({ lang }) => {
           }}
         >
           {tripledClients.map((client, index) => (
-            <div key={`${client.id}-${index}`} className="flex items-center justify-center px-12 md:px-20">
-              <div className="relative group cursor-pointer flex flex-col items-center">
-                <div className="relative">
-                  {/* Subtle glow behind logo on hover */}
-                  <div className="absolute inset-0 bg-[#d4af37]/10 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                  <img 
-                    src={client.logo} 
-                    alt={client.name} 
-                    className="h-8 md:h-12 w-auto object-contain transition-all duration-700 brightness-0 invert opacity-30 group-hover:opacity-100 group-hover:invert-0 group-hover:brightness-100 group-hover:scale-110 relative z-10" 
+            <div key={`${client.logo}-${index}`} className="flex items-center justify-center px-12 md:px-20">
+              <button
+                type="button"
+                aria-label={client[lang]}
+                aria-pressed={selectedLogo === client.logo}
+                onClick={() => setSelectedLogo(current => current === client.logo ? null : client.logo)}
+                className="relative group flex flex-col items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d4af37]"
+              >
+                <div className="relative h-16 w-16 md:h-20 md:w-20">
+                  <div className="absolute inset-0 bg-[#d4af37]/10 blur-xl rounded-full opacity-0 group-hover:opacity-100 group-aria-pressed:opacity-100 transition-opacity duration-700"></div>
+                  <img
+                    src={`${import.meta.env.BASE_URL}clients/display/${client.logo}`}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className={`relative z-10 h-full w-full object-contain grayscale opacity-70 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 group-aria-pressed:grayscale-0 group-aria-pressed:opacity-100 group-aria-pressed:scale-110 ${client.lightOutline ? 'drop-shadow-[0_0_1px_rgba(255,255,255,0.95)]' : ''}`}
                   />
                 </div>
-                <span className={`mt-4 text-[10px] text-[#d4af37]/60 tracking-[0.3em] uppercase opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0 ${isRtl ? 'font-reem' : 'font-english'}`}>
-                  {client.name}
+                <span aria-hidden="true" className={`pointer-events-none absolute top-full mt-3 whitespace-nowrap text-[10px] text-[#d4af37] tracking-[0.3em] uppercase opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-aria-pressed:opacity-100 ${isRtl ? 'font-reem' : 'font-english'}`}>
+                  {client[lang]}
                 </span>
-              </div>
+              </button>
             </div>
           ))}
         </motion.div>
