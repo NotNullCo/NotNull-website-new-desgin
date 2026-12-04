@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { Pause, Play } from 'iconsax-reactjs';
 import { ENTRANCE_MARGIN } from './useEntrance';
@@ -12,28 +12,55 @@ interface ProjectCardVideoProps {
 
 export default function ProjectCardVideo({ src, poster, active, isRtl }: ProjectCardVideoProps) {
   const container = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const visible = useInView(container, { margin: ENTRANCE_MARGIN });
   const [stopped, setStopped] = useState(false);
-  const PreviewIcon = stopped ? Play : Pause;
-  const label = stopped
-    ? (isRtl ? 'تشغيل معاينة الفيديو' : 'Play video preview')
-    : (isRtl ? 'إيقاف معاينة الفيديو' : 'Stop video preview');
+  const [playing, setPlaying] = useState(false);
+  const showPreview = active && visible;
+  const PreviewIcon = playing ? Pause : Play;
+  const label = playing
+    ? (isRtl ? 'إيقاف معاينة الفيديو' : 'Pause video preview')
+    : (isRtl ? 'تشغيل معاينة الفيديو' : 'Play video preview');
+
+  useEffect(() => {
+    if (!showPreview) setPlaying(false);
+  }, [showPreview]);
 
   return (
     <div ref={container} className="absolute inset-0">
-      {active && visible && !stopped ? (
-        <video src={src} poster={poster} className="h-full w-full object-contain" aria-hidden="true" autoPlay loop muted playsInline />
+      {showPreview ? (
+        <video
+          ref={video}
+          src={src}
+          poster={poster}
+          className="h-full w-full object-contain"
+          aria-hidden="true"
+          autoPlay={!stopped}
+          loop
+          muted
+          playsInline
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        />
       ) : (
         <img src={poster} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
       )}
-      {active && visible && (
+      {showPreview && (
         <button
           type="button"
           aria-label={label}
           className="absolute end-2 top-2 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/75 text-white hover:bg-black focus-visible:outline focus-visible:outline-[#d4af37]"
           onClick={event => {
             event.stopPropagation();
-            setStopped(value => !value);
+            const player = video.current;
+            if (!player) return;
+            if (playing) {
+              player.pause();
+              setStopped(true);
+            } else {
+              setStopped(false);
+              void player.play().catch(() => setPlaying(false));
+            }
           }}
         >
           <PreviewIcon size={17} aria-hidden="true" />
