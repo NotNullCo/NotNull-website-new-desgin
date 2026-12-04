@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import useEntrance from './useEntrance';
 import { Message as Mail, Call as Phone, Location as MapPin, Send2 as Send, Clock, MessageText as MessageCircle } from 'iconsax-reactjs';
 import { TRANSLATIONS } from '../constants';
 
@@ -10,6 +11,7 @@ interface ContactProps {
 
 const Contact: React.FC<ContactProps> = ({ lang }) => {
   const isRtl = lang === 'ar';
+  const reveal = useEntrance();
   const t = TRANSLATIONS[lang];
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -26,7 +28,7 @@ const Contact: React.FC<ContactProps> = ({ lang }) => {
   return (
     <section id="contact" className="py-24 bg-black relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
+        <motion.div {...reveal('heading')} className="text-center mb-20">
           <div className={`flex items-center justify-center gap-4 text-[#d4af37] font-musnad tracking-[0.4em] text-lg opacity-60 ${isRtl ? 'flex-row' : 'flex-row-reverse'}`}>
             <span>𐩥𐩵</span>
             <div className="w-12 h-px bg-[#d4af37]/30"></div>
@@ -36,10 +38,10 @@ const Contact: React.FC<ContactProps> = ({ lang }) => {
             {t.contact.title.split(' ').slice(0, -2).join(' ')} <span className="gold-metallic">{t.contact.title.split(' ').slice(-2).join(' ')}</span>
           </motion.h2>
           <div className="h-px w-24 bg-[#d4af37]/20 mx-auto mt-6"></div>
-        </div>
+        </motion.div>
 
         <div className={`flex flex-col lg:flex-row gap-12 items-start ${isRtl ? 'text-right' : 'text-left'}`}>
-          <div className="lg:w-1/3 space-y-8 w-full">
+          <motion.div {...reveal(isRtl ? 'right' : 'left')} className="lg:w-1/3 space-y-8 w-full">
             <div className={`flex items-start gap-4 ${isRtl ? 'flex-row' : 'flex-row-reverse text-right'}`}>
               <div className="w-12 h-12 md:w-14 md:h-14 flex-shrink-0 flex items-center justify-center border border-[#d4af37]/30 text-[#d4af37]"><Clock size={24} /></div>
               <div className="pt-1">
@@ -61,9 +63,9 @@ const Contact: React.FC<ContactProps> = ({ lang }) => {
                 <p className="text-gray-500 text-sm md:text-base">{t.contact.support_val}</p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:w-2/3 w-full bg-[#050505] p-6 md:p-10 border border-[#d4af37]/10">
+          <motion.div {...reveal(isRtl ? 'left' : 'right', 1)} className="lg:w-2/3 w-full bg-[#050505] p-6 md:p-10 border border-[#d4af37]/10">
             <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               <div className="space-y-2">
                 <label className="text-[10px] md:text-xs text-[#d4af37]/80 uppercase tracking-widest font-bold">{t.contact.name_label}</label>
@@ -84,7 +86,7 @@ const Contact: React.FC<ContactProps> = ({ lang }) => {
                 </button>
               </div>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

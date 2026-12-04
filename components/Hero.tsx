@@ -1,6 +1,7 @@
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
+import { ENTRANCE_MARGIN } from './useEntrance';
 import { TRANSLATIONS } from '../constants';
 
 interface HeroProps {
@@ -10,6 +11,11 @@ interface HeroProps {
 const Hero: React.FC<HeroProps> = ({ lang }) => {
   const t = TRANSLATIONS[lang];
   const isRtl = lang === 'ar';
+  const section = useRef<HTMLElement>(null);
+  const heroInView = useInView(section, { margin: ENTRANCE_MARGIN });
+  const reduceMotion = useReducedMotion();
+  const [introFinished, setIntroFinished] = useState(false);
+  const showHero = introFinished && heroInView;
 
   const phrases = {
     ar: ['بفخامة المسند', 'بإبداع تقني', 'برؤية مستقبلية', 'بدقة متناهية', 'بشغف الابتكار'],
@@ -19,11 +25,30 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    const intro = document.querySelector('[data-site-intro]');
+    if (!intro || getComputedStyle(intro).visibility === 'hidden' || getComputedStyle(intro).animationName === 'none') {
+      setIntroFinished(true);
+      return;
+    }
+
+    const finish = (event: Event) => {
+      if (event.target === intro) setIntroFinished(true);
+    };
+    intro.addEventListener('animationend', finish);
+    intro.addEventListener('animationcancel', finish);
+    return () => {
+      intro.removeEventListener('animationend', finish);
+      intro.removeEventListener('animationcancel', finish);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!showHero) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % phrases[lang].length);
     }, 1500);
     return () => clearInterval(timer);
-  }, [lang]);
+  }, [lang, showHero]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -33,7 +58,7 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
   };
 
   return (
-    <section id="home" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black pb-12 pt-32">
+    <section ref={section} id="home" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black pb-12 pt-32">
       <div className="absolute inset-0 z-0">
         {[...Array(60)].map((_, i) => (
           <div
@@ -52,9 +77,9 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
 
       <div className="container mx-auto px-6 relative z-10 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.5 }}
+          initial={{ opacity: 0.35, y: reduceMotion ? 0 : 20 }}
+          animate={showHero ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: reduceMotion ? 0.45 : 0.8, ease: 'easeOut' }}
           className="flex flex-col items-center"
         >
           <div className="relative mb-8 gold-glow">

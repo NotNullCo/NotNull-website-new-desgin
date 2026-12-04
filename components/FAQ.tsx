@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import useEntrance from './useEntrance';
 import { FAQ_DATA, TRANSLATIONS } from '../constants';
 import { Add as Plus, Minus } from 'iconsax-reactjs';
 
@@ -11,34 +12,32 @@ interface FAQProps {
 const FAQ: React.FC<FAQProps> = ({ lang }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const isRtl = lang === 'ar';
+  const reveal = useEntrance();
   const t = TRANSLATIONS[lang];
 
   return (
     <section id="faq" className="py-24 bg-black relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10 max-w-4xl">
-        <div className="text-center mb-16">
+        <motion.div {...reveal('heading')} className="text-center mb-16">
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
             className="text-[#d4af37] font-musnad tracking-[0.5em] mb-4 text-xl opacity-40"
           >
             𐩩𐩯𐩱𐩥𐩡
           </motion.div>
           <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
             className={`text-4xl md:text-5xl font-bold ${isRtl ? 'font-reem' : 'font-serif-lux'}`}
           >
             {t.faq.title.split(' ').slice(0, -1).join(' ')} <span className="gold-metallic">{t.faq.title.split(' ').slice(-1)}</span>
           </motion.h2>
           <p className="text-gray-400 mt-6 text-lg font-light max-w-xl mx-auto">{t.faq.desc}</p>
-        </div>
+        </motion.div>
 
         <div className="space-y-4">
           {FAQ_DATA.map((item, index) => (
-            <div
+            <motion.div
               key={item.id}
-              className={`border border-[#d4af37]/10 bg-[#050505] rounded-xl overflow-hidden transition-all duration-300 ${openIndex === index ? 'border-[#d4af37]/40 shadow-[0_0_20px_rgba(212,175,55,0.05)]' : ''}`}
+              {...reveal('step', index % 3)}
+              className={`border border-[#d4af37]/10 bg-[#050505] rounded-xl overflow-hidden transition-[border-color,box-shadow] duration-300 ${openIndex === index ? 'border-[#d4af37]/40 shadow-[0_0_20px_rgba(212,175,55,0.05)]' : ''}`}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
@@ -66,7 +65,7 @@ const FAQ: React.FC<FAQProps> = ({ lang }) => {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

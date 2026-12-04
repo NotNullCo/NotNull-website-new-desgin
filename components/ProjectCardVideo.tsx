@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { ENTRANCE_MARGIN } from './useEntrance';
 
 interface ProjectCardVideoProps {
   src: string;
@@ -9,7 +10,7 @@ interface ProjectCardVideoProps {
 
 export default function ProjectCardVideo({ src, poster, active }: ProjectCardVideoProps) {
   const container = useRef<HTMLDivElement>(null);
-  const visible = useInView(container, { margin: '120px' });
+  const visible = useInView(container, { margin: ENTRANCE_MARGIN });
   const reduceMotion = useReducedMotion();
 
   return (

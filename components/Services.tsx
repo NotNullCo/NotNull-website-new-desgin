@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import useEntrance from './useEntrance';
 import { SERVICES, TRANSLATIONS } from '../constants';
 import { Service } from '../types';
 import { ArrowDown2 as ChevronDown } from 'iconsax-reactjs';
@@ -16,6 +17,7 @@ const Services: React.FC<ServicesProps> = ({ onServiceSelect, lang }) => {
   const [visibleCount, setVisibleCount] = useState(INITIAL_SERVICES_COUNT);
   const t = TRANSLATIONS[lang];
   const isRtl = lang === 'ar';
+  const reveal = useEntrance();
 
   const displayedServices = SERVICES.slice(0, visibleCount);
   const hasMore = visibleCount < SERVICES.length;
@@ -27,23 +29,19 @@ const Services: React.FC<ServicesProps> = ({ onServiceSelect, lang }) => {
   return (
     <section id="services" className="py-24 bg-black relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
+        <motion.div {...reveal('heading')} className="text-center mb-20">
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
             className="text-[#d4af37] font-musnad tracking-[0.5em] mb-4 text-xl opacity-40"
           >
             𐩥𐩧𐩤𐩧 𐩱𐩰𐩧𐩱𐩵
           </motion.div>
           <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
             className={`text-4xl md:text-5xl font-bold ${isRtl ? 'font-reem' : 'font-serif-lux'}`}
           >
             {t.services.title.split(' ')[0]} <span className="gold-metallic">{t.services.title.split(' ').slice(1).join(' ')}</span>
           </motion.h2>
           <p className="text-gray-400 mt-6 text-lg font-light max-w-xl mx-auto">{t.services.desc}</p>
-        </div>
+        </motion.div>
 
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
@@ -51,12 +49,10 @@ const Services: React.FC<ServicesProps> = ({ onServiceSelect, lang }) => {
               <motion.div
                 layout
                 key={service.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                {...reveal('card', index % 3)}
                 exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5 }}
                 onClick={() => onServiceSelect?.(service)}
-                className="group relative p-10 bg-[#050505] border border-[#d4af37]/10 hover:border-[#d4af37]/40 transition-all cursor-pointer overflow-hidden rounded-xl"
+                className="group relative p-10 bg-[#050505] border border-[#d4af37]/10 hover:border-[#d4af37]/40 transition-[border-color,box-shadow] cursor-pointer overflow-hidden rounded-xl"
               >
                 {/* Decoration */}
                 <div className="absolute top-0 right-0 w-24 h-24 bg-[#d4af37]/5 rounded-bl-full translate-x-12 -translate-y-12 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-700"></div>

@@ -9,7 +9,7 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import MusnadBackground from './components/MusnadBackground';
-import SectionEntrance from './components/SectionEntrance';
+import useEntrance from './components/useEntrance';
 import ProjectCardSlideshow from './components/ProjectCardSlideshow';
 import ProjectCardVideo from './components/ProjectCardVideo';
 import Clients from './components/Clients';
@@ -26,6 +26,7 @@ const ProjectDetails = lazy(() => import('./components/ProjectDetails'));
 const ServiceDetails = lazy(() => import('./components/ServiceDetails'));
 
 const App: React.FC = () => {
+  const reveal = useEntrance();
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
@@ -116,13 +117,13 @@ const App: React.FC = () => {
         <Header lang={lang} toggleLanguage={toggleLanguage} showTeamSection={SHOW_TEAM_SECTION} />
         <main>
           <Hero lang={lang} />
-          <SectionEntrance><AboutUs lang={lang} /></SectionEntrance>
-          <SectionEntrance zoom><Services onServiceSelect={setSelectedService} lang={lang} /></SectionEntrance>
-          <SectionEntrance><Process lang={lang} /></SectionEntrance>
+          <AboutUs lang={lang} />
+          <Services onServiceSelect={setSelectedService} lang={lang} />
+          <Process lang={lang} />
 
-          <SectionEntrance as="section" id="projects" zoom className="py-24 bg-black/50 backdrop-blur-sm border-t border-[#d4af37]/5">
+          <section id="projects" className="py-24 bg-black/50 backdrop-blur-sm border-t border-[#d4af37]/5">
             <div className="container mx-auto px-6">
-              <div className="text-center mb-16">
+              <motion.div {...reveal('heading')} className="text-center mb-16">
                 <motion.h3 className="text-[#d4af37] font-musnad tracking-widest mb-4 text-xl opacity-40">𐩩𐩨𐩫</motion.h3>
                 <motion.h2 className={`text-4xl md:text-5xl font-bold ${isRtl ? 'font-reem' : 'font-serif-lux'}`}>
                   {t.projects.title.split(' ')[0]} <span className="gold-metallic">{t.projects.title.split(' ').slice(1).join(' ')}</span>
@@ -130,10 +131,10 @@ const App: React.FC = () => {
                 <p className="text-gray-400 mt-4 max-w-xl mx-auto font-light leading-relaxed">
                   {t.projects.desc}
                 </p>
-              </div>
+              </motion.div>
 
               {/* Filters Container */}
-              <div className="flex flex-wrap justify-center gap-4 mb-16 max-w-5xl mx-auto">
+              <motion.div {...reveal('step')} className="flex flex-wrap justify-center gap-4 mb-16 max-w-5xl mx-auto">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -149,19 +150,17 @@ const App: React.FC = () => {
                     <span className="font-bold tracking-wide">{cat}</span>
                   </button>
                 ))}
-              </div>
+              </motion.div>
 
               <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <AnimatePresence mode="popLayout">
-                  {displayedProjects.map((project) => (
+                  {displayedProjects.map((project, index) => (
                     <motion.div
                       layout key={project.id}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      {...reveal('card', index % 3)}
                       exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ duration: 0.5 }}
                       onClick={() => setSelectedProject(project)}
-                      className="group relative overflow-hidden rounded-2xl aspect-[16/10] cursor-pointer border border-[#d4af37]/10 bg-black/40 hover:border-[#d4af37]/60 transition-all duration-500 hover:shadow-[0_0_40px_rgba(212,175,55,0.1)]"
+                      className="group relative overflow-hidden rounded-2xl aspect-[16/10] cursor-pointer border border-[#d4af37]/10 bg-black/40 hover:border-[#d4af37]/60 transition-[border-color,box-shadow] duration-500 hover:shadow-[0_0_40px_rgba(212,175,55,0.1)]"
                     >
                       {project.videoUrl ? (
                         <ProjectCardVideo
@@ -212,13 +211,13 @@ const App: React.FC = () => {
                 </div>
               )}
             </div>
-          </SectionEntrance>
+          </section>
 
-          {SHOW_TEAM_SECTION && <SectionEntrance><Team lang={lang} /></SectionEntrance>}
-          <SectionEntrance zoom><Clients lang={lang} /></SectionEntrance>
-          <SectionEntrance zoom><Testimonials lang={lang} /></SectionEntrance>
-          <SectionEntrance><FAQ lang={lang} /></SectionEntrance>
-          <SectionEntrance><Contact lang={lang} /></SectionEntrance>
+          {SHOW_TEAM_SECTION && <Team lang={lang} />}
+          <Clients lang={lang} />
+          <Testimonials lang={lang} />
+          <FAQ lang={lang} />
+          <Contact lang={lang} />
         </main>
         <Footer lang={lang} />
       </div>

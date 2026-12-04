@@ -1,6 +1,7 @@
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import useEntrance, { ENTRANCE_MARGIN } from './useEntrance';
 import { TESTIMONIALS, TRANSLATIONS } from '../constants';
 
 interface TestimonialsProps {
@@ -61,6 +62,11 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, isRtl })
 
 const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
   const isRtl = lang === 'ar';
+  const reveal = useEntrance();
+  const firstRow = useRef<HTMLDivElement>(null);
+  const secondRow = useRef<HTMLDivElement>(null);
+  const firstRowInView = useInView(firstRow, { once: true, margin: ENTRANCE_MARGIN });
+  const secondRowInView = useInView(secondRow, { once: true, margin: ENTRANCE_MARGIN });
   const t = TRANSLATIONS[lang];
 
   // Divide the 12 testimonials into two groups of 6
@@ -76,10 +82,8 @@ const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#d4af37]/5 blur-[120px] rounded-full pointer-events-none"></div>
 
       <div className="container mx-auto px-6 mb-16 relative z-10">
-        <div className="text-center">
+        <motion.div {...reveal('heading')} className="text-center">
           <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
             className={`flex items-center justify-center gap-4 text-[#d4af37] font-musnad tracking-[0.4em] text-lg opacity-60 mb-4 ${isRtl ? 'flex-row' : 'flex-row-reverse'}`}
           >
             <span>𐩥𐩵</span>
@@ -88,21 +92,19 @@ const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
           </motion.div>
           
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
             className={`text-3xl md:text-5xl font-bold mb-4 ${isRtl ? 'font-reem' : 'font-serif-lux'}`}
           >
             {t.testimonials.title.split(' ').slice(0, -2).join(' ')} <span className="gold-metallic">{t.testimonials.title.split(' ').slice(-2).join(' ')}</span>
           </motion.h2>
           <p className="text-gray-400 text-lg font-light max-w-xl mx-auto">{t.testimonials.desc}</p>
-        </div>
+        </motion.div>
       </div>
 
       {/* Row 1: Leftwards Marquee */}
-      <div className="relative mb-8 flex overflow-hidden" dir="ltr">
+      <motion.div ref={firstRow} {...reveal('marquee')} className="relative mb-8 flex overflow-hidden" dir="ltr">
         <motion.div 
           className="flex flex-nowrap w-max"
-          animate={{ x: [0, "-33.333%"] }}
+          animate={firstRowInView ? { x: [0, '-33.333%'] } : undefined}
           transition={{ 
             duration: 40, 
             repeat: Infinity, 
@@ -113,13 +115,14 @@ const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
             <TestimonialCard key={`row1-${idx}`} testimonial={item} isRtl={isRtl} />
           ))}
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Row 2: Rightwards Marquee */}
-      <div className="relative flex overflow-hidden" dir="ltr">
+      <motion.div ref={secondRow} {...reveal('marquee', 1)} className="relative flex overflow-hidden" dir="ltr">
         <motion.div 
           className="flex flex-nowrap w-max"
-          animate={{ x: ["-33.333%", 0] }}
+          initial={{ x: '-33.333%' }}
+          animate={secondRowInView ? { x: ['-33.333%', 0] } : undefined}
           transition={{ 
             duration: 45, 
             repeat: Infinity, 
@@ -130,7 +133,7 @@ const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
             <TestimonialCard key={`row2-${idx}`} testimonial={item} isRtl={isRtl} />
           ))}
         </motion.div>
-      </div>
+      </motion.div>
       
       {/* Cinematic Fading Masks */}
       <div className="absolute inset-y-0 left-0 w-32 md:w-64 bg-gradient-to-r from-[#030303] via-[#030303]/90 to-transparent z-20 pointer-events-none"></div>

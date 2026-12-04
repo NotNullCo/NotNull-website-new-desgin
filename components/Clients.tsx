@@ -1,6 +1,7 @@
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import useEntrance, { ENTRANCE_MARGIN } from './useEntrance';
 import { CLIENTS, TRANSLATIONS } from '../constants';
 
 interface ClientsProps {
@@ -10,6 +11,9 @@ interface ClientsProps {
 const Clients: React.FC<ClientsProps> = ({ lang }) => {
   const [selectedLogo, setSelectedLogo] = useState<string | null>(null);
   const isRtl = lang === 'ar';
+  const reveal = useEntrance();
+  const logoRow = useRef<HTMLDivElement>(null);
+  const logosInView = useInView(logoRow, { once: true, margin: ENTRANCE_MARGIN });
   const t = TRANSLATIONS[lang];
   
   // Triple the clients list for a perfect seamless loop
@@ -19,29 +23,27 @@ const Clients: React.FC<ClientsProps> = ({ lang }) => {
   return (
     <section className="py-24 bg-[#020202] overflow-hidden relative border-t border-b border-[#d4af37]/10">
       <div className="container mx-auto px-6 mb-12 relative z-10">
-        <div className="text-center">
+        <motion.div {...reveal('heading')} className="text-center">
           <div className={`flex items-center justify-center gap-4 text-[#d4af37] font-musnad tracking-[0.6em] mb-4 text-xl opacity-40 ${isRtl ? 'flex-row' : 'flex-row-reverse'}`}>
             <span>𐩦𐩧𐩫𐩱𐩱</span>
           </div>
           <motion.h2 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
             className={`text-3xl md:text-5xl font-bold text-white ${isRtl ? 'font-reem' : 'font-serif-lux'}`}
           >
             {t.clients.title.split(' ')[0]} <span className="gold-metallic">{t.clients.title.split(' ').slice(1).join(' ')}</span>
           </motion.h2>
           <div className="h-px w-24 bg-gradient-to-r from-transparent via-[#d4af37]/30 to-transparent mx-auto mt-6"></div>
-        </div>
+        </motion.div>
       </div>
 
       {/* 
           Infinite Marquee Container
           dir="ltr" is essential to keep the X-axis coordinates consistent 
       */}
-      <div className="relative flex items-center overflow-hidden py-8" dir="ltr">
+      <motion.div ref={logoRow} {...reveal('marquee')} className="relative flex items-center overflow-hidden py-8" dir="ltr">
         <motion.div 
           className="flex flex-nowrap w-max items-center"
-          animate={{ x: [0, "-33.333%"] }}
+          animate={logosInView ? { x: [0, '-33.333%'] } : undefined}
           transition={{ 
             duration: 30, 
             repeat: Infinity, 
@@ -78,7 +80,7 @@ const Clients: React.FC<ClientsProps> = ({ lang }) => {
         {/* Cinematic Fade Masks */}
         <div className="absolute inset-y-0 left-0 w-32 md:w-64 bg-gradient-to-r from-[#020202] via-[#020202]/90 to-transparent z-20 pointer-events-none"></div>
         <div className="absolute inset-y-0 right-0 w-32 md:w-64 bg-gradient-to-l from-[#020202] via-[#020202]/90 to-transparent z-20 pointer-events-none"></div>
-      </div>
+      </motion.div>
     </section>
   );
 };

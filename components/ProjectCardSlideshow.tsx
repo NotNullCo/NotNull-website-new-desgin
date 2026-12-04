@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-reactjs';
+import { ENTRANCE_MARGIN } from './useEntrance';
 
 interface ProjectCardSlideshowProps {
   images: string[];
@@ -50,6 +51,7 @@ export function ProjectSlideImage({ src, alt, direction, fit }: {
 export default function ProjectCardSlideshow({ images, title, isRtl, active }: ProjectCardSlideshowProps) {
   const container = useRef<HTMLDivElement>(null);
   const nearViewport = useInView(container, { once: true, margin: '240px' });
+  const visible = useInView(container, { margin: ENTRANCE_MARGIN });
   const [{ index, step }, setSlide] = useState({ index: 0, step: 1 });
   const [paused, setPaused] = useState(false);
 
@@ -63,10 +65,10 @@ export default function ProjectCardSlideshow({ images, title, isRtl, active }: P
   }, [images, nearViewport]);
 
   useEffect(() => {
-    if (!active || paused) return;
+    if (!active || paused || !visible) return;
     const timer = window.setTimeout(() => setSlide({ index: (index + 1) % images.length, step: 1 }), 3500);
     return () => window.clearTimeout(timer);
-  }, [active, images.length, index, paused]);
+  }, [active, images.length, index, paused, visible]);
 
   return (
     <div ref={container} className="absolute inset-0 overflow-hidden">
