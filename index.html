@@ -14,12 +14,11 @@
             place-items: center;
             background: radial-gradient(ellipse at center, #201906, #050505 65%);
             pointer-events: none;
-            animation: intro-dismiss 1.65s ease both;
+            animation: intro-dismiss 2.1s ease both;
         }
         .site-intro svg { width: 88px; height: 154px; filter: drop-shadow(0 0 12px #d4af3766); }
         .site-intro path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw .95s ease-out forwards; }
         .site-intro rect { opacity: 0; animation: intro-diamond .22s .77s ease-out forwards; }
-        body:has(#root :focus-visible) .site-intro { display: none; }
         @keyframes intro-draw { to { stroke-dashoffset: 0; } }
         @keyframes intro-diamond { to { opacity: 1; } }
         @keyframes intro-dismiss {
@@ -27,7 +26,8 @@
             100% { opacity: 0; visibility: hidden; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .site-intro { animation: intro-dismiss .6s steps(1, end) both; }
+            .site-intro { animation-duration: 1.5s; }
+            .site-intro svg { animation: intro-diamond .35s ease-out both; }
             .site-intro path { animation: none; stroke-dashoffset: 0; }
             .site-intro rect { animation: none; opacity: 1; }
         }
@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Kufi+Arabic:wght@300;400;700&family=Reem+Kufi:wght@400;700&family=Noto+Sans+Old+South+Arabian&family=UnifrakturMaguntia&family=Montserrat:wght@300;400;600&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="/index.css">
 </head>
 
