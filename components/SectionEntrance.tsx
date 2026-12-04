@@ -19,7 +19,7 @@ export default function SectionEntrance({ children, as = 'div', id, className, z
       className={className}
       initial={reduceMotion ? { opacity: 0.35 } : { opacity: 0.4, y: 24, scale: zoom ? 0.975 : 1 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '0px 0px -36px 0px' }}
+      viewport={{ once: true, margin: '0px 0px -140px 0px' }}
       transition={{ duration: reduceMotion ? 0.5 : 0.7, ease: 'easeOut' }}
     >
       {children}

@@ -14,22 +14,38 @@
             place-items: center;
             background: radial-gradient(ellipse at center, #201906, #050505 65%);
             pointer-events: none;
-            animation: intro-dismiss 2.1s ease both;
+            animation: intro-dismiss 3.2s ease both;
         }
-        .site-intro svg { width: 88px; height: 154px; filter: drop-shadow(0 0 12px #d4af3766); }
-        .site-intro path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw .95s ease-out forwards; }
-        .site-intro rect { opacity: 0; animation: intro-diamond .22s .77s ease-out forwards; }
+        .site-intro-content { display: grid; justify-items: center; gap: 26px; width: min(90vw, 360px); }
+        .site-intro svg { width: 92px; height: 161px; filter: drop-shadow(0 0 18px #d4af3766); }
+        .site-intro path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw 1.45s ease-in-out forwards; }
+        .site-intro rect { opacity: 0; animation: intro-diamond .3s 1.15s ease-out forwards; }
+        .intro-caption { position: relative; width: 100%; height: 38px; color: #d4af37; text-align: center; font: 500 1.2rem 'Reem Kufi', Tahoma, sans-serif; }
+        .intro-caption span { position: absolute; inset: 0; opacity: 0; animation: intro-caption .7s ease both; }
+        .intro-caption span:nth-child(2) { animation-delay: .7s; }
+        .intro-caption span:nth-child(3) { animation-delay: 1.4s; }
+        .intro-caption span:nth-child(4) { animation-delay: 2.1s; }
+        .intro-track { width: min(64vw, 256px); height: 2px; background: #ffffff12; overflow: hidden; }
+        .intro-track::after { content: ''; display: block; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, #d4af37, transparent); animation: intro-progress 1.35s linear 2; }
         @keyframes intro-draw { to { stroke-dashoffset: 0; } }
         @keyframes intro-diamond { to { opacity: 1; } }
+        @keyframes intro-caption {
+            0% { opacity: 0; transform: translateY(7px); }
+            22%, 78% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-5px); }
+        }
+        @keyframes intro-caption-fade { 22%, 78% { opacity: 1; } }
+        @keyframes intro-progress { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
         @keyframes intro-dismiss {
-            0%, 68% { opacity: 1; visibility: visible; }
+            0%, 84% { opacity: 1; visibility: visible; }
             100% { opacity: 0; visibility: hidden; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .site-intro { animation-duration: 1.5s; }
             .site-intro svg { animation: intro-diamond .35s ease-out both; }
             .site-intro path { animation: none; stroke-dashoffset: 0; }
             .site-intro rect { animation: none; opacity: 1; }
+            .intro-caption span { animation-name: intro-caption-fade; }
+            .intro-track::after { animation: intro-diamond .7s ease-in-out alternate 4; }
         }
     </style>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -47,10 +63,19 @@
 
 <body>
     <div class="site-intro" data-site-intro aria-hidden="true">
-        <svg viewBox="0 0 160 280" focusable="false">
-            <path d="M115 20 45 90 115 160 45 230" pathLength="1" fill="none" stroke="#d4af37" stroke-width="24"/>
-            <rect x="71" y="252" width="18" height="18" transform="rotate(45 80 261)" fill="#d4af37"/>
-        </svg>
+        <div class="site-intro-content">
+            <svg viewBox="0 0 160 280" focusable="false">
+                <path d="M115 20 45 90 115 160 45 230" pathLength="1" fill="none" stroke="#d4af37" stroke-width="24"/>
+                <rect x="71" y="252" width="18" height="18" transform="rotate(45 80 261)" fill="#d4af37"/>
+            </svg>
+            <div class="intro-caption">
+                <span>جاري تهيئة الوجود الرقمي...</span>
+                <span>استدعاء عراقة المسند...</span>
+                <span>تجاوز الفراغ المنطقي...</span>
+                <span><bdi>Not Null</bdi> · القيمة تبدأ هنا</span>
+            </div>
+            <div class="intro-track"></div>
+        </div>
     </div>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
