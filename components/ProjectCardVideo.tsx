@@ -17,8 +17,9 @@ export default function ProjectCardVideo({ src, poster, active, isRtl }: Project
   const [stopped, setStopped] = useState(false);
   const [playing, setPlaying] = useState(false);
   const showPreview = active && visible;
-  const PreviewIcon = playing ? Pause : Play;
-  const label = playing
+  const canPause = playing && !stopped;
+  const PreviewIcon = canPause ? Pause : Play;
+  const label = canPause
     ? (isRtl ? 'إيقاف معاينة الفيديو' : 'Pause video preview')
     : (isRtl ? 'تشغيل معاينة الفيديو' : 'Play video preview');
 
@@ -54,9 +55,11 @@ export default function ProjectCardVideo({ src, poster, active, isRtl }: Project
             event.stopPropagation();
             const player = video.current;
             if (!player) return;
-            if (playing) {
-              player.pause();
+            if (canPause) {
+              player.autoplay = false;
               setStopped(true);
+              setPlaying(false);
+              player.pause();
             } else {
               setStopped(false);
               void player.play().catch(() => setPlaying(false));
