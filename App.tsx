@@ -167,6 +167,7 @@ const App: React.FC = () => {
                           src={project.videoUrl}
                           poster={project.imageUrls[0]}
                           active={!selectedProject}
+                          isRtl={isRtl}
                         />
                       ) : project.imageUrls.length > 1 ? (
                         <ProjectCardSlideshow
