@@ -9,7 +9,7 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import MusnadBackground from './components/MusnadBackground';
-import LoadingScreen from './components/LoadingScreen';
+import SectionEntrance from './components/SectionEntrance';
 import ProjectCardSlideshow from './components/ProjectCardSlideshow';
 import ProjectCardVideo from './components/ProjectCardVideo';
 import Clients from './components/Clients';
@@ -17,7 +17,7 @@ import Team from './components/Team';
 import Testimonials from './components/Testimonials';
 import { PROJECTS, TRANSLATIONS, FILTER_ICONS } from './constants';
 import { Project, Service } from './types';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown2 as ChevronDown, Grid9 as LayoutGrid, MessageText as MessageCircle } from 'iconsax-reactjs';
 
 const INITIAL_PROJECTS_COUNT = 6;
@@ -26,8 +26,6 @@ const ProjectDetails = lazy(() => import('./components/ProjectDetails'));
 const ServiceDetails = lazy(() => import('./components/ServiceDetails'));
 
 const App: React.FC = () => {
-  const reduceMotion = useReducedMotion();
-  const [showIntro, setShowIntro] = useState(true);
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
@@ -36,12 +34,6 @@ const App: React.FC = () => {
 
   const t = TRANSLATIONS[lang];
   const isRtl = lang === 'ar';
-
-  useEffect(() => {
-    if (reduceMotion || !showIntro) return;
-    const timer = window.setTimeout(() => setShowIntro(false), 1700);
-    return () => window.clearTimeout(timer);
-  }, [reduceMotion, showIntro]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -82,14 +74,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div
-      className={`min-h-screen relative bg-[#050505] ${isRtl ? 'font-arabic' : 'font-english'}`}
-      onPointerDownCapture={() => setShowIntro(false)}
-      onFocusCapture={() => setShowIntro(false)}
-    >
-      <AnimatePresence>
-        {showIntro && !reduceMotion && <LoadingScreen />}
-      </AnimatePresence>
+    <div className={`min-h-screen relative bg-[#050505] ${isRtl ? 'font-arabic' : 'font-english'}`}>
       <MusnadBackground />
 
       <Suspense fallback={null}>
@@ -131,11 +116,11 @@ const App: React.FC = () => {
         <Header lang={lang} toggleLanguage={toggleLanguage} showTeamSection={SHOW_TEAM_SECTION} />
         <main>
           <Hero lang={lang} />
-          <AboutUs lang={lang} />
-          <Services onServiceSelect={setSelectedService} lang={lang} />
-          <Process lang={lang} />
+          <SectionEntrance><AboutUs lang={lang} /></SectionEntrance>
+          <SectionEntrance zoom><Services onServiceSelect={setSelectedService} lang={lang} /></SectionEntrance>
+          <SectionEntrance><Process lang={lang} /></SectionEntrance>
 
-          <section id="projects" className="py-24 bg-black/50 backdrop-blur-sm border-t border-[#d4af37]/5">
+          <SectionEntrance as="section" id="projects" zoom className="py-24 bg-black/50 backdrop-blur-sm border-t border-[#d4af37]/5">
             <div className="container mx-auto px-6">
               <div className="text-center mb-16">
                 <motion.h3 className="text-[#d4af37] font-musnad tracking-widest mb-4 text-xl opacity-40">𐩩𐩨𐩫</motion.h3>
@@ -227,13 +212,13 @@ const App: React.FC = () => {
                 </div>
               )}
             </div>
-          </section>
+          </SectionEntrance>
 
-          {SHOW_TEAM_SECTION && <Team lang={lang} />}
-          <Clients lang={lang} />
-          <Testimonials lang={lang} />
-          <FAQ lang={lang} />
-          <Contact lang={lang} />
+          {SHOW_TEAM_SECTION && <SectionEntrance><Team lang={lang} /></SectionEntrance>}
+          <SectionEntrance zoom><Clients lang={lang} /></SectionEntrance>
+          <SectionEntrance zoom><Testimonials lang={lang} /></SectionEntrance>
+          <SectionEntrance><FAQ lang={lang} /></SectionEntrance>
+          <SectionEntrance><Contact lang={lang} /></SectionEntrance>
         </main>
         <Footer lang={lang} />
       </div>
