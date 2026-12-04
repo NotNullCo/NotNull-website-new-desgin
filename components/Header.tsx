@@ -78,6 +78,12 @@ const Header: React.FC<HeaderProps> = ({ lang, toggleLanguage, showTeamSection }
           </button>
 
           <button
+            type="button"
+            aria-label={isMobileMenuOpen
+              ? (isRtl ? 'إغلاق قائمة التنقّل' : 'Close navigation menu')
+              : (isRtl ? 'فتح قائمة التنقّل' : 'Open navigation menu')}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls={isMobileMenuOpen ? 'mobile-navigation' : undefined}
             className="text-[#d4af37]"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -89,6 +95,7 @@ const Header: React.FC<HeaderProps> = ({ lang, toggleLanguage, showTeamSection }
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}

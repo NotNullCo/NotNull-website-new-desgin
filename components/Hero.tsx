@@ -82,12 +82,12 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
           transition={{ duration: reduceMotion ? 0.45 : 0.8, ease: 'easeOut' }}
           className="flex flex-col items-center"
         >
-          <div className="relative mb-8 gold-glow">
+          <div className="relative mb-6 gold-glow sm:mb-8">
             <motion.div
               animate={{ y: [0, -15, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <svg viewBox="0 0 160 280" className="w-[clamp(6rem,24svh,12rem)]">
+              <svg viewBox="0 0 160 280" className="w-[clamp(5.25rem,17svh,8rem)] sm:w-[clamp(6rem,24svh,12rem)]">
                 <defs>
                   <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#b8860b" />
@@ -103,14 +103,14 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
             </motion.div>
           </div>
 
-          <div className="flex flex-col items-center mb-8">
+          <div className="mb-6 flex flex-col items-center sm:mb-8">
             <h1 className="font-gothic text-5xl md:text-9xl text-[#d4af37] tracking-tight lowercase leading-none">
               not null
             </h1>
             <div className="h-px w-40 bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent mt-4"></div>
           </div>
 
-          <h2 className={`text-xl md:text-3xl font-light mb-12 tracking-wide text-gray-300 min-h-[3.5rem] flex flex-wrap justify-center items-center ${isRtl ? 'font-reem leading-relaxed' : 'font-serif-lux'}`}>
+          <h2 className={`text-xl md:text-3xl font-light mb-8 sm:mb-12 tracking-wide text-gray-300 min-h-[3.5rem] flex flex-wrap justify-center items-center ${isRtl ? 'font-reem leading-relaxed' : 'font-serif-lux'}`}>
             <span>{t.hero.subtitle.split(' ').slice(0, -2).join(' ')}&nbsp;</span>
             <div className="relative inline-block overflow-hidden h-[1.2em] min-w-[max-content]">
               <AnimatePresence mode="wait">
@@ -128,7 +128,7 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
             </div>
           </h2>
 
-          <div className={`flex flex-col md:flex-row items-center justify-center gap-8 ${isRtl ? 'font-reem' : 'font-english font-semibold'}`}>
+          <div className={`flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-8 ${isRtl ? 'font-reem' : 'font-english font-semibold'}`}>
             <button
               onClick={() => scrollToSection('services')}
               className="px-12 py-4 text-lg bg-[#d4af37] text-black hover:bg-[#f6e05e] transition-all transform hover:-translate-y-1 shadow-[0_10px_30px_rgba(212,175,55,0.2)] active:scale-95"
