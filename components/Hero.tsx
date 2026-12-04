@@ -33,7 +33,7 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+    <section id="home" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black pb-12 pt-32">
       <div className="absolute inset-0 z-0">
         {[...Array(60)].map((_, i) => (
           <div
@@ -62,7 +62,7 @@ const Hero: React.FC<HeroProps> = ({ lang }) => {
               animate={{ y: [0, -15, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <svg viewBox="0 0 160 280" className="w-32 md:w-48">
+              <svg viewBox="0 0 160 280" className="w-[clamp(6rem,24svh,12rem)]">
                 <defs>
                   <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#b8860b" />
