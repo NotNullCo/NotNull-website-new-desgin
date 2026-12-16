@@ -3,125 +3,226 @@
 @tailwind utilities;
 
 :root {
-    --gold-primary: #d4af37;
-    --gold-bright: #f6e05e;
-    --gold-dark: #b8860b;
-    --bg-deep: #000000;
+  --gold-primary: #d4af37;
+  --gold-bright: #f6e05e;
+  --gold-dark: #b8860b;
+  --bg-deep: #050507;
+  --bg-surface: #0a0a0e;
+  --bg-elevated: #101016;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  scrollbar-gutter: stable;
 }
 
 body {
-    background-color: var(--bg-deep);
-    color: #ffffff;
-    overflow-x: hidden;
-    transition: background-color 0.5s ease;
+  background-color: var(--bg-deep);
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-arabic {
-    font-family: 'Noto Kufi Arabic', sans-serif;
+  font-family: 'Noto Kufi Arabic', Tahoma, sans-serif;
 }
 
 .font-english {
-    font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
 }
 
 .font-serif-lux {
-    font-family: 'Cinzel', serif;
-}
-
-.font-gothic {
-    font-family: 'UnifrakturMaguntia', serif;
+  font-family: 'Cinzel', Georgia, serif;
 }
 
 .font-musnad {
-    font-family: 'Noto Sans Old South Arabian', sans-serif;
+  font-family: 'Noto Sans Old South Arabian', sans-serif;
 }
 
 .font-reem {
-    font-family: 'Reem Kufi', sans-serif;
+  font-family: 'Reem Kufi', 'Noto Kufi Arabic', sans-serif;
 }
 
 /* Metallic Gold Effect */
 .gold-metallic {
-    background: linear-gradient(to bottom,
-            #b8860b 0%,
-            #f6e05e 20%,
-            #d4af37 40%,
-            #b8860b 60%,
-            #f6e05e 80%,
-            #d4af37 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.5));
-    font-weight: 800;
+  background: linear-gradient(
+    to bottom,
+    #c69b27 0%,
+    #f6e05e 28%,
+    #d4af37 52%,
+    #b8860b 75%,
+    #f6e05e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.35));
+}
+
+/* Royal 24K Metallic Gold Buttons & Surfaces (crisp white text) */
+.gold-fill {
+  background: linear-gradient(135deg, #8c6210 0%, #c6951d 34%, #e5be49 66%, #9e7114 100%);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #8c6210 0%, #c6951d 34%, #e5be49 66%, #9e7114 100%);
+  color: #ffffff;
+  border: 1px solid rgba(246, 224, 94, 0.62);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 10px 28px rgba(212, 175, 55, 0.36),
+    inset 0 1px 0 rgba(255, 248, 214, 0.55);
+  transition: filter 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.08);
+  border-color: rgba(246, 224, 94, 0.92);
+  box-shadow:
+    0 14px 36px rgba(212, 175, 55, 0.5),
+    inset 0 1px 0 rgba(255, 250, 225, 0.72);
+}
+
+.btn-gold-outline {
+  background: linear-gradient(
+    135deg,
+    rgba(184, 134, 11, 0.28) 0%,
+    rgba(212, 175, 55, 0.16) 50%,
+    rgba(168, 120, 16, 0.28) 100%
+  );
+  color: #f6e05e;
+  border: 1.5px solid rgba(229, 190, 73, 0.85);
+  box-shadow:
+    0 6px 24px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(246, 224, 94, 0.32);
+  transition: background 0.28s ease, color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, transform 0.25s ease;
+}
+
+.btn-gold-outline:hover {
+  background: linear-gradient(135deg, #8c6210 0%, #c6951d 34%, #e5be49 66%, #9e7114 100%);
+  color: #ffffff;
+  border-color: rgba(246, 224, 94, 0.92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 12px 34px rgba(212, 175, 55, 0.45),
+    inset 0 1px 0 rgba(255, 248, 214, 0.6);
 }
 
 .star {
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-    opacity: 0.5;
-    animation: twinkle var(--duration) infinite ease-in-out;
+  position: absolute;
+  background: #ffffff;
+  border-radius: 9999px;
+  opacity: 0.45;
+  animation: twinkle var(--duration, 4s) infinite ease-in-out;
+  will-change: opacity, transform;
 }
 
 @keyframes twinkle {
-
-    0%,
-    100% {
-        opacity: 0.3;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.2);
-    }
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
 }
 
 ::-webkit-scrollbar {
-    width: 5px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #000;
+  background: #050507;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #d4af37;
+  background: rgba(212, 175, 55, 0.7);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
 }
 
 .gold-glow {
-    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.38));
 }
 
 .animate-spin-slow {
-    animation: spin 8s linear infinite;
+  animation: spin 12s linear infinite;
 }
 
 @keyframes spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .musnad-particle {
-    position: absolute;
-    color: #d4af37;
-    opacity: 0.15;
-    animation: float-up linear infinite;
+  position: absolute;
+  color: #d4af37;
+  opacity: 0.12;
+  animation: float-up linear infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes float-up {
-    from {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0.15;
-    }
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.12;
+  }
+  to {
+    transform: translateY(-105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
 
-    to {
-        transform: translateY(-100vh) rotate(360deg);
-        opacity: 0;
-    }
+/* Pure CSS GPU-friendly Marquee with pause-on-hover/focus */
+@keyframes marquee-scroll-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  animation: marquee-scroll-left var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  animation: marquee-scroll-right var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track-left,
+.marquee-container:focus-within .marquee-track-left,
+.marquee-container:hover .marquee-track-right,
+.marquee-container:focus-within .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .musnad-particle {
+    animation-duration: 18s;
+  }
 }

@@ -1,143 +1,152 @@
-
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import useEntrance, { ENTRANCE_MARGIN } from './useEntrance';
-import { TESTIMONIALS, TRANSLATIONS } from '../constants';
+import React, { useState } from 'react';
+import { m } from 'framer-motion';
+import useEntrance from './useEntrance';
+import { TESTIMONIALS } from '../data/testimonials';
+import { TRANSLATIONS } from '../data/translations';
+import { Lang, TestimonialItem } from '../types';
 
 interface TestimonialsProps {
-  lang: 'ar' | 'en';
+  lang: Lang;
 }
 
 interface TestimonialCardProps {
-  testimonial: typeof TESTIMONIALS[0];
+  testimonial: TestimonialItem;
   isRtl: boolean;
 }
 
-const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, isRtl }) => (
-  <div 
-    className="w-[400px] md:w-[450px] flex-shrink-0 p-8 mx-4 bg-white/[0.03] border border-[#d4af37]/10 rounded-2xl backdrop-blur-md transition-all duration-500 hover:border-[#d4af37]/40 hover:bg-white/[0.06] hover:shadow-[0_0_30px_rgba(212,175,55,0.1)] group relative overflow-hidden"
-    dir={isRtl ? 'rtl' : 'ltr'}
-  >
-    {/* Musnad Watermark */}
-    <div className={`absolute top-4 ${isRtl ? 'left-4' : 'right-4'} font-musnad text-6xl text-[#d4af37]/5 select-none transition-all group-hover:text-[#d4af37]/10 group-hover:scale-110`}>
-      {testimonial.symbol}
-    </div>
+const TestimonialAvatar: React.FC<{ src?: string; name: string }> = ({ src, name }) => {
+  const [imgFailed, setImgFailed] = useState(false);
 
-    <div className="relative z-10">
-      <div className="mb-6 text-[#d4af37]">
-        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 15L15 20L10 25L5 20L10 15Z" fill="currentColor" opacity="0.4" />
-          <path d="M15 10L20 15L15 20L10 15L15 10Z" fill="currentColor" />
-          <path d="M25 10L30 15L25 20L20 15L25 10Z" fill="currentColor" opacity="0.6" />
-        </svg>
+  if (!src || imgFailed) {
+    const initial = name.trim().charAt(0).toUpperCase() || 'N';
+    return (
+      <div
+        aria-hidden="true"
+        className="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37] font-bold text-base"
+      >
+        {initial}
       </div>
-
-      <p className={`text-gray-300 text-lg leading-relaxed mb-8 italic ${isRtl ? 'font-reem' : 'font-light'}`}>
-        "{isRtl ? testimonial.text_ar : testimonial.text_en}"
-      </p>
-
-      <div className="flex items-center gap-4 mt-auto">
-        <div className="relative">
-          <div className="absolute inset-0 bg-[#d4af37] rounded-full scale-110 blur-[2px] opacity-0 group-hover:opacity-40 transition-opacity"></div>
-          <img 
-            src={testimonial.avatar} 
-            alt={isRtl ? testimonial.name_ar : testimonial.name_en} 
-            loading="lazy"
-            decoding="async"
-            className="w-12 h-12 rounded-full object-cover border border-[#d4af37]/30 relative z-10"
-          />
-        </div>
-        <div className={isRtl ? 'text-right' : 'text-left'}>
-          <h4 className={`text-white font-bold text-base group-hover:text-[#d4af37] transition-colors ${isRtl ? 'font-reem' : 'font-serif-lux'}`}>
-            {isRtl ? testimonial.name_ar : testimonial.name_en}
-          </h4>
-          <p className="text-gray-500 text-[10px] tracking-widest uppercase">
-            {isRtl ? testimonial.role_ar : testimonial.role_en}
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
-  const isRtl = lang === 'ar';
-  const reveal = useEntrance();
-  const firstRow = useRef<HTMLDivElement>(null);
-  const secondRow = useRef<HTMLDivElement>(null);
-  const firstRowInView = useInView(firstRow, { once: true, margin: ENTRANCE_MARGIN });
-  const secondRowInView = useInView(secondRow, { once: true, margin: ENTRANCE_MARGIN });
-  const t = TRANSLATIONS[lang];
-
-  // Divide the 12 testimonials into two groups of 6
-  const row1Items = TESTIMONIALS.slice(0, 6);
-  const row2Items = TESTIMONIALS.slice(6, 12);
-
-  // Triple each group for a truly seamless infinite loop
-  const row1Data = [...row1Items, ...row1Items, ...row1Items];
-  const row2Data = [...row2Items, ...row2Items, ...row2Items];
+    );
+  }
 
   return (
-    <section className="py-24 bg-[#030303] overflow-hidden relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#d4af37]/5 blur-[120px] rounded-full pointer-events-none"></div>
+    <img
+      src={src}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      onError={() => setImgFailed(true)}
+      className="w-12 h-12 rounded-full object-cover border border-[#d4af37]/30 relative z-10"
+    />
+  );
+};
 
-      <div className="container mx-auto px-6 mb-16 relative z-10">
-        <motion.div {...reveal('heading')} className="text-center">
-          <motion.div 
-            className={`flex items-center justify-center gap-4 text-[#d4af37] font-musnad tracking-[0.4em] text-lg opacity-60 mb-4 ${isRtl ? 'flex-row' : 'flex-row-reverse'}`}
-          >
-            <span>𐩥𐩵</span>
-            <div className="w-12 h-px bg-[#d4af37]/30"></div>
-            <span className={`tracking-normal uppercase text-sm ${isRtl ? 'font-reem' : 'font-english'}`}>{t.testimonials.badge}</span>
-          </motion.div>
-          
-          <motion.h2 
-            className={`text-3xl md:text-5xl font-bold mb-4 ${isRtl ? 'font-reem' : 'font-serif-lux'}`}
-          >
-            {t.testimonials.title.split(' ').slice(0, -2).join(' ')} <span className="gold-metallic">{t.testimonials.title.split(' ').slice(-2).join(' ')}</span>
-          </motion.h2>
-          <p className="text-gray-400 text-lg font-light max-w-xl mx-auto">{t.testimonials.desc}</p>
-        </motion.div>
+const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, isRtl }) => {
+  const name = isRtl ? testimonial.name_ar : testimonial.name_en;
+  return (
+    <div
+      className="w-[84vw] max-w-[420px] flex-shrink-0 p-7 mx-3 bg-[#101016] border border-[#d4af37]/15 rounded-2xl transition-colors duration-300 hover:border-[#d4af37]/45 group relative overflow-hidden"
+      dir={isRtl ? 'rtl' : 'ltr'}
+    >
+      <div
+        aria-hidden="true"
+        className="absolute top-4 end-4 font-musnad text-5xl text-[#d4af37]/[0.07] select-none transition-transform group-hover:scale-110"
+      >
+        {testimonial.symbol}
       </div>
 
-      {/* Row 1: Leftwards Marquee */}
-      <motion.div ref={firstRow} {...reveal('marquee')} className="relative mb-8 flex overflow-hidden" dir="ltr">
-        <motion.div 
-          className="flex flex-nowrap w-max"
-          animate={firstRowInView ? { x: [0, '-33.333%'] } : undefined}
-          transition={{ 
-            duration: 40, 
-            repeat: Infinity, 
-            ease: "linear",
-          }}
+      <div className="relative z-10 flex flex-col h-full">
+        <p className="text-neutral-200 text-base leading-relaxed mb-7 flex-1">
+          &ldquo;{isRtl ? testimonial.text_ar : testimonial.text_en}&rdquo;
+        </p>
+
+        <div className="flex items-center gap-4 mt-auto">
+          <TestimonialAvatar src={testimonial.avatar} name={name} />
+          <div className="text-start">
+            <h4
+              className={`text-white font-bold text-base group-hover:text-[#d4af37] transition-colors ${
+                isRtl ? 'font-reem' : 'font-serif-lux'
+              }`}
+            >
+              {name}
+            </h4>
+            <p className="text-neutral-400 text-xs mt-0.5">
+              {isRtl ? testimonial.role_ar : testimonial.role_en}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
+  if (TESTIMONIALS.length === 0) return null;
+
+  const isRtl = lang === 'ar';
+  const reveal = useEntrance();
+  const t = TRANSLATIONS[lang];
+
+  const half = Math.ceil(TESTIMONIALS.length / 2);
+  const row1Items = TESTIMONIALS.slice(0, half);
+  const row2Items = TESTIMONIALS.slice(half);
+  const row1Data = [...row1Items, ...row1Items];
+  const row2Data = row2Items.length > 0 ? [...row2Items, ...row2Items] : [];
+
+  return (
+    <section id="testimonials" className="scroll-mt-24 py-24 bg-[#050507] overflow-hidden relative">
+      <div className="container mx-auto px-6 mb-14 relative z-10">
+        <m.div {...reveal('heading')} className="text-center">
+          <div className="inline-flex items-center justify-center gap-4 text-[#d4af37] opacity-75 mb-4">
+            <span aria-hidden="true" className="font-musnad tracking-[0.35em] text-lg">
+              𐩦𐩠𐩱𐩵𐩱𐩩
+            </span>
+            <div className="w-10 h-px bg-[#d4af37]/40" />
+            <span className={`uppercase text-sm font-bold ${isRtl ? 'font-reem' : 'font-english'}`}>
+              {t.testimonials.badge}
+            </span>
+          </div>
+
+          <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white ${isRtl ? 'font-reem' : 'font-serif-lux'}`}>
+            {t.testimonials.title.split(' ').slice(0, -2).join(' ')}{' '}
+            <span className="gold-metallic">{t.testimonials.title.split(' ').slice(-2).join(' ')}</span>
+          </h2>
+          <p className="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto">{t.testimonials.desc}</p>
+        </m.div>
+      </div>
+
+      <m.div {...reveal('marquee')} className="marquee-container relative mb-6 flex overflow-hidden" dir="ltr">
+        <div
+          className="marquee-track-left flex flex-nowrap w-max"
+          style={{ '--marquee-duration': '42s' } as React.CSSProperties}
         >
           {row1Data.map((item, idx) => (
-            <TestimonialCard key={`row1-${idx}`} testimonial={item} isRtl={isRtl} />
+            <TestimonialCard key={`row1-${item.id}-${idx}`} testimonial={item} isRtl={isRtl} />
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </m.div>
 
-      {/* Row 2: Rightwards Marquee */}
-      <motion.div ref={secondRow} {...reveal('marquee', 1)} className="relative flex overflow-hidden" dir="ltr">
-        <motion.div 
-          className="flex flex-nowrap w-max"
-          initial={{ x: '-33.333%' }}
-          animate={secondRowInView ? { x: ['-33.333%', 0] } : undefined}
-          transition={{ 
-            duration: 45, 
-            repeat: Infinity, 
-            ease: "linear",
-          }}
-        >
-          {row2Data.map((item, idx) => (
-            <TestimonialCard key={`row2-${idx}`} testimonial={item} isRtl={isRtl} />
-          ))}
-        </motion.div>
-      </motion.div>
-      
-      {/* Cinematic Fading Masks */}
-      <div className="absolute inset-y-0 left-0 w-32 md:w-64 bg-gradient-to-r from-[#030303] via-[#030303]/90 to-transparent z-20 pointer-events-none"></div>
-      <div className="absolute inset-y-0 right-0 w-32 md:w-64 bg-gradient-to-l from-[#030303] via-[#030303]/90 to-transparent z-20 pointer-events-none"></div>
+      {row2Data.length > 0 && (
+        <m.div {...reveal('marquee', 1)} className="marquee-container relative flex overflow-hidden" dir="ltr">
+          <div
+            className="marquee-track-right flex flex-nowrap w-max"
+            style={{ '--marquee-duration': '48s' } as React.CSSProperties}
+          >
+            {row2Data.map((item, idx) => (
+              <TestimonialCard key={`row2-${item.id}-${idx}`} testimonial={item} isRtl={isRtl} />
+            ))}
+          </div>
+        </m.div>
+      )}
+
+      <div
+        aria-hidden="true"
+        className="motion-reduce:hidden absolute inset-y-0 left-0 w-12 sm:w-32 md:w-52 bg-gradient-to-r from-[#050507] via-[#050507]/85 to-transparent z-20 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="motion-reduce:hidden absolute inset-y-0 right-0 w-12 sm:w-32 md:w-52 bg-gradient-to-l from-[#050507] via-[#050507]/85 to-transparent z-20 pointer-events-none"
+      />
     </section>
   );
 };

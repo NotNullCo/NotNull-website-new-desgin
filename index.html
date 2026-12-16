@@ -4,50 +4,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Not Null | Software Excellence</title>
-    <style>
-        .site-intro {
-            position: fixed;
-            inset: 0;
-            z-index: 120;
-            display: grid;
-            place-items: center;
-            background: radial-gradient(ellipse at center, #201906, #050505 65%);
-            pointer-events: none;
-            animation: intro-dismiss 3.2s ease both;
+    <title>Not Null | حلول برمجية وتطبيقات ذكية بفخامة المسند</title>
+    <meta name="description" content="شركة Not Null للحلول البرمجية: تصميم وتطوير المواقع، تطبيقات الجوال (iOS وAndroid)، الأنظمة المؤسسية، المتاجر الإلكترونية، وحلول الذكاء الاصطناعي.">
+    <meta name="theme-color" content="#050507">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Not Null Software Solutions">
+    <meta property="og:title" content="Not Null | حلول برمجية وتطبيقات ذكية">
+    <meta property="og:description" content="نصنع المواقع العصرية، تطبيقات iOS وAndroid، الأنظمة المؤسسية، وحلول الذكاء الاصطناعي بمعايير هندسية فائقة.">
+    <meta property="og:image" content="/android-chrome-512x512.png">
+    <meta property="og:locale" content="ar_YE">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Not Null | Software Solutions &amp; Smart Applications">
+    <meta name="twitter:description" content="Custom web platforms, iOS &amp; Android apps, enterprise dashboards, and AI-powered digital products.">
+    <meta name="twitter:image" content="/android-chrome-512x512.png">
+
+    <!-- Language & Intro Session Pre-init (prevents FOUC and repeat splash waits) -->
+    <script>
+        (function () {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var queryLang = params.get('lang');
+                var savedLang = localStorage.getItem('not-null-lang');
+                var lang = (queryLang === 'en' || queryLang === 'ar')
+                    ? queryLang
+                    : (savedLang === 'en' || savedLang === 'ar' ? savedLang : 'ar');
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "name": "Not Null Software Solutions",
+                    "alternateName": "شركة نوت نول للحلول البرمجية",
+                    "logo": "/android-chrome-512x512.png",
+                    "email": "abdu.khalid.dev@gmail.com",
+                    "telephone": "+967-776-661-971",
+                    "contactPoint": {
+                        "@type": "ContactPoint",
+                        "telephone": "+967-776-661-971",
+                        "contactType": "customer service",
+                        "availableLanguage": ["Arabic", "English"]
+                    }
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "كم تستغرق مدة تنفيذ المشروع؟",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "تختلف المدة بناءً على حجم المشروع وتعقيده، ولكن عادة ما تستغرق المشاريع المتوسطة من 8 إلى 12 أسبوعاً."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "هل تقدمون ضماناً ودعماً فنياً بعد الإطلاق؟",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "نعم، نقدم فترة ضمان شاملة ودعم فني مستمر لضمان استقرار النظام وتحديثه وفق المتغيرات."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "من يمتلك الكود المصدري للمشروع؟",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "العميل يمتلك كامل حقوق الكود المصدري والملكية الفكرية للمشروع بعد التسليم النهائي."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "هل يمكن تطوير المشروع مستقبلاً؟",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "بالتأكيد، نبني أنظمة قابلة للتوسع تسمح بإضافة ميزات وتكاملات جديدة بكل سهولة."
+                            }
+                        }
+                    ]
+                }
+            ]
         }
-        .site-intro-content { display: grid; justify-items: center; gap: 26px; width: min(90vw, 360px); }
-        .site-intro svg { width: 92px; height: 161px; filter: drop-shadow(0 0 18px #d4af3766); }
-        .site-intro path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw 1.45s ease-in-out forwards; }
-        .site-intro rect { opacity: 0; animation: intro-diamond .3s 1.15s ease-out forwards; }
-        .intro-caption { position: relative; width: 100%; height: 38px; color: #d4af37; text-align: center; font: 500 1.2rem 'Reem Kufi', Tahoma, sans-serif; }
-        .intro-caption span { position: absolute; inset: 0; opacity: 0; animation: intro-caption .7s ease both; }
-        .intro-caption span:nth-child(2) { animation-delay: .7s; }
-        .intro-caption span:nth-child(3) { animation-delay: 1.4s; }
-        .intro-caption span:nth-child(4) { animation-delay: 2.1s; }
-        .intro-track { width: min(64vw, 256px); height: 2px; background: #ffffff12; overflow: hidden; }
-        .intro-track::after { content: ''; display: block; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, #d4af37, transparent); animation: intro-progress 1.35s linear 2; }
-        @keyframes intro-draw { to { stroke-dashoffset: 0; } }
-        @keyframes intro-diamond { to { opacity: 1; } }
-        @keyframes intro-caption {
-            0% { opacity: 0; transform: translateY(7px); }
-            22%, 78% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-5px); }
-        }
-        @keyframes intro-caption-fade { 22%, 78% { opacity: 1; } }
-        @keyframes intro-progress { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-        @keyframes intro-dismiss {
-            0%, 84% { opacity: 1; visibility: visible; }
-            100% { opacity: 0; visibility: hidden; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .site-intro svg { animation: intro-diamond .35s ease-out both; }
-            .site-intro path { animation: none; stroke-dashoffset: 0; }
-            .site-intro rect { animation: none; opacity: 1; }
-            .intro-caption span { animation-name: intro-caption-fade; }
-            .intro-track::after { animation: intro-diamond .7s ease-in-out alternate 4; }
-        }
-    </style>
+    </script>
+
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -56,27 +108,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Kufi+Arabic:wght@300;400;700&family=Reem+Kufi:wght@400;700&family=Noto+Sans+Old+South+Arabian&family=UnifrakturMaguntia&family=Montserrat:wght@300;400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;600;700&family=Noto+Sans+Old+South+Arabian&family=Reem+Kufi:wght@500;700&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;600;700&family=Noto+Sans+Old+South+Arabian&family=Reem+Kufi:wght@500;700&display=swap"
+            rel="stylesheet">
+    </noscript>
     <link rel="stylesheet" href="/index.css">
 </head>
 
 <body>
-    <div class="site-intro" data-site-intro aria-hidden="true">
-        <div class="site-intro-content">
-            <svg viewBox="0 0 160 280" focusable="false">
-                <path d="M115 20 45 90 115 160 45 230" pathLength="1" fill="none" stroke="#d4af37" stroke-width="24"/>
-                <rect x="71" y="252" width="18" height="18" transform="rotate(45 80 261)" fill="#d4af37"/>
-            </svg>
-            <div class="intro-caption">
-                <span>جاري تهيئة الوجود الرقمي...</span>
-                <span>استدعاء عراقة المسند...</span>
-                <span>تجاوز الفراغ المنطقي...</span>
-                <span><bdi>Not Null</bdi> · القيمة تبدأ هنا</span>
-            </div>
-            <div class="intro-track"></div>
-        </div>
-    </div>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
 </body>

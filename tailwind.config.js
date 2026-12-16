@@ -1,3 +1,3 @@
 export default {
-  content: ['./index.html', './*.{ts,tsx}', './components/**/*.{ts,tsx}'],
+  content: ['./index.html', './*.{ts,tsx}', './components/**/*.{ts,tsx}', './data/**/*.{ts,tsx}'],
 };
